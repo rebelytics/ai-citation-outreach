@@ -1,0 +1,10 @@
+# Reference-file ceilings — one line per reference file: <file.md> <ceiling> [<short reason for the last raise>]
+# Seeded at each file's count when the skill opted in. A raise carries a short descriptive reason, no date.
+# released core ceiling: 708 (1.0.0)
+# SKILL.md core_max_lines 708 the cadence's exit condition beside the backlog gate, the venue pull's recorded match key, and the ignored-filter line in absence claims
+categorise-draft-deliver.md 958 current-state lines in the registry and the second question at feedback sync
+data-sources.md 330 opportunity queries from the Bing Webmaster Tools topic view as a candidate source
+gates-rationale.md 115
+intake-and-config.md 363
+qualification-gates.md 847
+worked-example.md 244
