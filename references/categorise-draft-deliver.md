@@ -15,7 +15,7 @@ submissions and the rendered preview · the hand-off table,
 prose-versus-evidence, carry-forward from what was delivered, per-market
 pool membership, the close-out, and the rules that apply to every row ·
 the registry with its three dated fields, its coverage, current-state lines and never-contact-twice ·
-feedback sync.
+feedback sync and the cited-prompts check on placed rows.
 
 ---
 
@@ -952,6 +952,18 @@ SKILL.md).
    forward for three or more cycles, and the goal metric beside any venue
    ranking metric pulled this cycle, a rank as its delta from the
    previous reading (SKILL.md, cadence).
+
+**A PLACED row is followed to the prompts it was meant to reach.**
+Whether the placed page is now cited on the prompts that matter is read
+per prompt: a platform's source totals aggregate over the whole prompt
+set and cannot say which prompts cite the page. Where a tracker UI
+filters prompts by cited URL or domain, that list is the read, and it is
+a lower bound — such a view may state no window, can miss a prompt whose
+answer cites the page, and its count can differ from the API's. Before
+the summary credits a placement with a citation on a named prompt, open
+that prompt's answer and find the page in its sources. Record each
+target prompt as confirmed in the answer, listed by the filter only, or
+not found.
 
 Only after the sync is confirmed written does the run pull new data or
 replace the previous cycle's table. A run that overwrites the table

@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-citation-outreach
-  version: "1.0.0"
+  version: "1.1.0"
   core_max_lines: "708"
 ---
 
