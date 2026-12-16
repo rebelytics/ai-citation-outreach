@@ -5,9 +5,9 @@ keep it open through gate 6: the route discovery step that opens gate 6
 and the structural liveness check are here; the routing questions that
 follow discovery are in `references/categorise-draft-deliver.md`. Gate 7
 (hand-off-day liveness) is the first item of the pre-flight checklist in
-SKILL.md. Part of the `ai-citation-outreach` skill (CC BY 4.0 — Eoghan Henn and contributors).
+SKILL.md; load this file when one of its re-fetches fails. Part of the `ai-citation-outreach` skill (CC BY 4.0 — Eoghan Henn and contributors).
 
-Load triggers: running gate 1 on a cycle's candidates (kept open through gate 6); route discovery at gate 6; the route-state checks and the deferral read at gate 6; the structural liveness check; the reachability check for a directory, marketplace or index-present row
+Load triggers: running gate 1 on a cycle's candidates (kept open through gate 6); route discovery at gate 6; the route-state checks and the deferral read at gate 6; the structural liveness check; the reachability check for a directory, marketplace or index-present row; a hand-off-day re-fetch that fails (gate 7)
 
 Each gate below states what to fetch, what to look at, the pass/fail
 criterion, the evidence column to fill, and the false positives that have
@@ -804,12 +804,32 @@ blocked by <reproduced block>, contribute-into route <mechanism | none>`.
 ## Gate 7 — re-check liveness on the hand-off day
 
 Every URL in the hand-off table is fetched again on the day of delivery,
-with the same criteria as gate 1. A row that fails is removed from the
-table and recorded in the registry with the date; it is not annotated and
-left in. The check is the first item of the pre-flight in SKILL.md, and
-it is there because the delay between pull and delivery is exactly the
-window in which sites die, pages move and lists get rewritten — and the
-recipient finds the dead link on the first click.
+with the same criteria as gate 1. The check is the first item of the
+pre-flight in SKILL.md, and it is there because the delay between pull
+and delivery is exactly the window in which sites die, pages move and
+lists get rewritten — and the recipient finds the dead link on the first
+click.
+
+**A failure is evidence about the page or about the path — tell them
+apart before removing anything.** A positive control on the same host
+comes first: its homepage and one other page known to exist.
+
+- **Page-level failure — removed.** A 404, a soft-404 (gate 1's two
+  signals) or a missing body while the host's other pages answer. The row
+  is removed from the table and recorded in the registry with the date;
+  it is not annotated and left in.
+- **Host-wide refusal — "unreachable from here", held one cycle.** The
+  homepage is refused too, from every channel: the run's fetcher, the
+  operator's machine and the operator's own browser (try any channel not
+  yet tried before classifying). A run that sits outside the audience's
+  market measures reachability from where it sits, and a geo or bot block
+  on its networks looks the same as a dead page. Keep the row for one
+  cycle, record `gate7: host-wide refusal (<status, server signature>)
+  from <channels>; control <url> refused`, and surface it to the operator
+  with the ask that someone in the target market opens the page. If the
+  refusal persists at the next cycle's gate 7, remove the row.
+- A refusal from some channels but not others is not host-wide: judge the
+  page from the channel that reached it.
 
 ---
 

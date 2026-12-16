@@ -6,5 +6,5 @@ categorise-draft-deliver.md 970 the cited-prompts check on placed rows at feedba
 data-sources.md 330 opportunity queries from the Bing Webmaster Tools topic view as a candidate source
 gates-rationale.md 115
 intake-and-config.md 363
-qualification-gates.md 847
+qualification-gates.md 867 the hand-off-day split between a page-level failure (removed) and a host-wide refusal (held one cycle)
 worked-example.md 244

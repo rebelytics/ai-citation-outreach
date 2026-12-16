@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-citation-outreach
-  version: "1.1.0"
+  version: "1.2.0"
   core_max_lines: "708"
 ---
 
@@ -152,8 +152,7 @@ qualified; it is ranked. The evidence is kept in the operator's registry
 and produced on request — it is not a column of the client-facing sheet,
 where it reads as noise between the recipient and the row (see
 `references/categorise-draft-deliver.md`). Operational detail, false
-positives and the
-evidence column for each gate are in `references/qualification-gates.md`
+positives and the evidence column for each gate are in `references/qualification-gates.md`
 — load it before running gate 1; the reasoning behind each gate is in
 `references/gates-rationale.md`, loaded when a verdict is disputed.
 
@@ -249,7 +248,8 @@ evidence column for each gate are in `references/qualification-gates.md`
    document is read before a row is recommended, not before it is
    actioned (`references/qualification-gates.md`, gate 6, "Route state").
 7. **Re-check liveness on the hand-off day.** Every URL in the hand-off
-   is fetched again on the day it is delivered.
+   is fetched again on the day it is delivered: a failed page is removed,
+   a host-wide refusal held one cycle (`references/qualification-gates.md`).
 
 Gates 1–5 run in order and stop at the first failure. Record the failing gate and the
 evidence; failures feed the registry so the same URL is not re-examined
@@ -563,8 +563,8 @@ are stable; new items are appended.
 
 1. Every URL in the hand-off re-fetched **today**, returning 200 at the
    recorded address *with the list body present and no not-found marker
-   in the rendered page* (gate 7)? A bare 200 is not a pass. Any that
-   fail are removed, not flagged.
+   in the rendered page* (gate 7)? A bare 200 is not a pass. A page that
+   fails is removed, not flagged; a host-wide refusal is held (gate 7).
 2. Every row has, per gate 1–5, a record in the registry of what was
    checked and the finding — not "pass" alone? A row with a bare pass is
    sent back through the gates. (The cells stay in the registry, not on
