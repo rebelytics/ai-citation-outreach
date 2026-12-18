@@ -19,6 +19,22 @@ serve (the full table is in `references/qualification-gates.md`). None
 of these is visible in the citation data; every one is visible after one
 fetch.
 
+## Ranking is not qualifying
+
+A metric that ranks candidates is routinely mistaken for one that
+qualifies them, because the ranking is quantitative and arrives first.
+Where the output is a list somebody will spend money acting on, the
+qualifying tests belong in the pipeline that produces the list —
+otherwise they are performed by the recipient, during review, on work
+already delivered.
+
+**Why the host classes come off before ranking.** In a diffuse pull the
+ranking metric selects for unpitchable sources by construction: the
+most-cited page in a category is usually a ministry FAQ, a statute, a
+scientific database or an encyclopaedia, and beneath those sit the
+competitors. Ranking on volume alone therefore spends the whole examine
+budget on rows that can never reach a hand-off.
+
 ## Gate 1 — resolve to the 200 variant
 
 Trackers emit whatever string the model produced — trailing-slash
@@ -91,6 +107,12 @@ complaining and costs the relationship the track exists to build.
 
 **Queued thank-yous are a separate opt-in.** Operators often prefer to thank personally, and a queued thank-you
 turns a gesture into an obligation.
+
+## Composition claims and as-of figures
+
+The failure these two honesty rules close is not invention but a
+checkable fact stated at a confidence or a permanence the evidence does
+not carry.
 
 ## Why the pre-flight sits where it does
 

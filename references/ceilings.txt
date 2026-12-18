@@ -2,9 +2,9 @@
 # Seeded at each file's count when the skill opted in. A raise carries a short descriptive reason, no date.
 # released core ceiling: 708 (1.0.0)
 # SKILL.md core_max_lines 708 the cadence's exit condition beside the backlog gate, the venue pull's recorded match key, and the ignored-filter line in absence claims
-categorise-draft-deliver.md 970 the cited-prompts check on placed rows at feedback sync, read as a lower bound
-data-sources.md 330 opportunity queries from the Bing Webmaster Tools topic view as a candidate source
-gates-rationale.md 115
-intake-and-config.md 363
+categorise-draft-deliver.md 1022 the cited-prompts check on placed rows at feedback sync, read as a lower bound; the owned-asset track; the pool-membership check scoped to sheets split per prompt market
+data-sources.md 332 opportunity queries from the Bing Webmaster Tools topic view as a candidate source; the windowed-count test moved in from the core; per-market sheets scoped
+gates-rationale.md 137 the ranking-versus-qualifying and host-class rationale and the as-of rationale moved in from the core
+intake-and-config.md 393 the backlog threshold and its per-tab scope, the hand-off split, and the owned-asset intake question and keys
 qualification-gates.md 867 the hand-off-day split between a page-level failure (removed) and a host-wide refusal (held one cycle)
 worked-example.md 244

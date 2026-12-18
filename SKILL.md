@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-citation-outreach
-  version: "1.2.0"
+  version: "1.3.0"
   core_max_lines: "708"
 ---
 
@@ -40,13 +40,6 @@ So the pipeline has two distinct stages that must never be merged:
 - **Qualify** with the seven gates below. Qualification decides *whether*
   a candidate reaches the hand-off at all.
 
-A metric that ranks candidates is routinely mistaken for one that
-qualifies them, because the ranking is quantitative and arrives first.
-Where the output is a list somebody will spend money acting on, the
-qualifying tests belong in the pipeline that produces the list —
-otherwise they are performed by the recipient, during review, on work
-already delivered.
-
 ## Pipeline overview
 
 Each run walks these steps. Steps 1 and 8 are the loop's ends: the config
@@ -66,18 +59,13 @@ written at intake is what step 8 tightens.
 **Group candidates by registrable domain before the gates (end of step
 2).** Three pages of one publisher are one publisher. Fold sibling pages
 into a single candidate row whose evidence lines carry each page and its
-own URL, and rank that row on the summed citations. Left ungrouped they
-arrive as three candidates, consume three examine slots, pass three
-identical gate 2 checks and produce three pitches to one editor — which
-is the never-contact-twice rule broken inside a single cycle, before the
-registry has even seen the row.
+own URL, and rank that row on the summed citations. Left ungrouped, one
+editor gets three pitches in one cycle — never-contact-twice broken
+before the registry has even seen the row.
 
 **The host-class pre-pass — mandatory, before any ranking (step 3).** In
 a diffuse pull the ranking metric selects for unpitchable sources by
-construction: the most-cited page in a category is usually a ministry
-FAQ, a statute, a scientific database or an encyclopaedia, and beneath
-those sit the competitors. Ranking on volume alone therefore spends the
-whole examine budget on rows that can never reach a hand-off. So classify
+construction (`references/gates-rationale.md`), so classify
 **every** citing host first, into: own/group (from the group roster in
 config), roster competitors, brands the operator stocks or resells,
 government/legal/health/science, UGC and social, encyclopaedias, review
@@ -118,15 +106,6 @@ domain level for outreach purposes: the unit of outreach is a page an
 editor owns, and one domain can hold a joinable list and a competitor
 landing page side by side. Cap the examined set per run to what the gates
 can be run on properly — a qualified 10 beats a ranked 100.
-
-**Confirm the count is actually windowed before ranking on it.** A
-platform's lookback parameter may filter only *which URLs are returned*
-— by the date each was last seen — while the per-row counts on those
-rows are lifetime totals. Test it by holding one URL fixed and varying
-the window: if its count does not move, the ranking favours historically
-cited pages, recency has to come from the last-seen date instead, and
-the hand-off must say the column is lifetime volume rather than
-citations in the window.
 
 **When the operator's goal is a number, rank by reach as well as
 volume.** Where intake recorded a quantitative growth goal with a
@@ -298,7 +277,7 @@ identically as confident prose.
   or the browser, never a connector's table read, for this reason
   (`references/categorise-draft-deliver.md`).
 
-## Five categories, five instruments — and an opt-in relationship track
+## Five categories, five instruments — and two opt-in tracks
 
 Every survivor is an outreach target; they differ in instrument, not in
 kind, and "not outreach" is never a category — a register correction
@@ -342,8 +321,8 @@ them are in `references/categorise-draft-deliver.md`):
   the named editor offering one specific reason their readers gain from
   the addition. Editorial is the fallback, not the default.
 
-A relationship track exists only where the operator opted into it at
-intake, and it takes rows the gates would otherwise drop:
+Two tracks exist only where the operator opted into them at intake; the
+first takes rows the gates would otherwise drop:
 
 - **Relationship** — the page already covers the brand, so gate 4 found it
   and the pipeline would normally stop. The instrument is a **thank-you
@@ -358,6 +337,12 @@ intake, and it takes rows the gates would otherwise drop:
   repository, site or profile of their own, collected into a "Listed in"
   section, each entry verified live before publishing — standing social
   proof at zero messages.
+- **Owned asset** — the input is not citation data but the people the
+  operator lists, features or monitors in an asset of its own (directory,
+  index, dataset). The asset is the opener, the entry's own data or
+  history the offer; honesty rules and never-contact-twice apply as they
+  stand, with success measures fixed before launch
+  (`references/categorise-draft-deliver.md`, "Owned-asset track").
 
 Routing rules, drafting templates per category and the delivery format are
 in `references/categorise-draft-deliver.md` — load it before categorising.
@@ -371,13 +356,11 @@ are checked at pre-flight.
   page itself and what its readers gain — never "we saw you cited in AI
   answers", never an offer to share the brand's AI visibility data with
   the editor. The discovery method is the operator's, and naming it turns
-  a reason into an admission that a tool picked the recipient. This is
-  the one honesty rule that is about what to *leave out*: it is not
-  dishonest to say "I came across your guide while looking into X" when a
-  citation export is what put it in front of you.
+  a reason into an admission that a tool picked the recipient.
 - **No fabricated familiarity.** Do not claim to read, follow, use or
   admire the publication unless the operator has said so. "I came across
-  your guide while researching X" is true; "long-time reader" is not.
+  your guide while researching X" is true, even when a citation export
+  put it in front of you; "long-time reader" is not.
 - **No invented metrics.** No traffic, ranking, review or customer
   figures that were not supplied by the operator and verified.
 - **Composition claims are checked like metrics.** A claim about what an
@@ -388,8 +371,6 @@ are checked at pre-flight.
   install, subscriber or user count, or a version, is true at a
   timestamp: write "currently" or the date. A draft can go out days
   after it was written, to a reader one click from the current value.
-  The failure these two close is not invention but a checkable fact
-  stated at a confidence or a permanence the evidence does not carry.
 - **One specific reason the target's readers gain.** Name the page, name
   what it lists, and give the one concrete thing the brand adds — a
   market the list lacks, a product variant nobody on it offers, a
@@ -447,31 +428,42 @@ item**, because the pre-flight runs after the research it would have
 prevented. After the feedback sync and before pulling, count the delivered
 rows still unsent, read from the delivered artefact's own status column as
 the sync left it (`NEW` in the default hand-off table), never from the
-run's memory of what it produced. At or above the cycle's normal row
-budget (`pipeline.handoff_rows_max`), the cycle runs in **maintenance
-shape**: feedback sync, metrics, gate 7 and figure re-derivation on the
-prepared rows, the send block where the instance runs one, the prompt-set
-or config loop — and no pull, no gating of new candidates, no appended
-rows. Below the budget the gate lifts. The run summary records the count
-and the shape either way. An instance names its own unsent status value
-and row budget. The failure shape: a backlog that is only reported grows
-every cycle while each run correctly says so, until the sender imposes the
-throttle the method should have carried.
+run's memory of what it produced. At or above the backlog threshold
+(`pipeline.backlog_gate`, default `pipeline.handoff_rows_max`), the cycle
+runs in **maintenance shape**: feedback sync, metrics, gate 7 and figure
+re-derivation on the prepared rows, the send block where the instance runs
+one, the prompt-set or config loop — and no pull, no gating of new
+candidates, no appended rows. Below the threshold the gate lifts. The run
+summary records the count and the shape either way. An instance names its
+own unsent status value, row budget and threshold; a threshold above the
+row budget is the one relaxation config may carry, set only on the
+operator's explicit decision and recorded as theirs
+(`references/intake-and-config.md`). The failure shape: a backlog that is
+only reported grows every cycle while each run correctly says so, until
+the sender imposes the throttle the method should have carried.
 
-**The cadence carries an exit as well as a throttle — a precondition on
-the summary.** Where a goal with a deadline is recorded, three tests read
-figures the run already pulls: the gap to the required rate has widened
-for three consecutive cycles; the delivered outcome per placement has said
-for those cycles that the channel cannot reach the goal; and the metric
-that is moving shows no contribution attributable to any delivered row.
-When all three hold, the summary leads with a recommendation to pause or
+**The cadence carries an exit as well as a throttle — two preconditions
+on the summary.** **Goal expiry** needs only a calendar: where intake
+recorded a goal with a deadline, every cycle compares it with today, and
+on the last cycle before it or the first after it the summary states the
+goal as expired, gives the final figure against it and asks which metric
+the programme now runs against — taking no position on whether it
+continues. The **exit condition** needs evidence, three tests on figures
+the run already pulls: the gap to the required rate has widened for three
+consecutive cycles; the delivered outcome per placement has said for
+those cycles that the channel cannot reach the goal; and the metric that
+is moving shows no contribution attributable to any delivered row. When
+all three hold, the summary leads with a recommendation to pause or
 re-scope, names the one it prefers and what pausing costs (the metric
 series loses its carrier, prepared rows keep their status but not their
 figures, a tracked prompt set keeps consuming quota), and changes nothing
-itself: stopping a programme is the operator's call. Re-scope is a real
-option, since a channel that cannot reach one goal may serve another. The
-failure shape: a run that can throttle but not end explains correctly,
-every cycle, why it should not have run.
+itself: stopping a programme is the operator's call. Where the operator
+has deliberately restarted or reaffirmed the programme since the tests
+last fired, the summary reports the tests' state without the
+recommendation, which the operator has already answered with more than
+the tests carry. Re-scope is a real option: a channel that cannot reach
+one goal may serve another. The failure shape: a run that can throttle
+but not end explains correctly, every cycle, why it should not have run.
 
 **A carried-forward note names the derivation, never the result.** "Pull
 the install field and state our weekly rank in it" survives a week; "we
@@ -498,19 +490,26 @@ key, apart from any display label, and assert that the operator's own row
 matched before reporting any competitor: a pull that finds the competitors
 and not the operator is a broken match far more often than a delisting.
 Report the **rate** as well as the total: the rate says whether a position
-is improving without any action. The **ratio** between the operator's own
-metric and the venue's is a defensible first-party pitch line where the
-raw count is not. The two metrics can be nearly uncorrelated, so a cadence
-that reports only the operator's goal metric cannot tell whether a
-placement is reachable. **Where the venue exposes the rank itself, pull
-the rank, not only the count that feeds it**: the count says whether the
-operator is growing, the rank whether it is keeping up, and they can move
-in opposite directions. Report both, never read one's movement as the
-other's, and re-pull any rank before a draft that quotes it is reused —
-someone else's growth falsifies a rank while the count still rises. **The
-rank is recorded every run and reported as the delta from the previous
-reading, never extrapolated** to a date or a threshold crossing: other
-entrants' growth sets it, so a local slope predicts nothing.
+is improving without any action. **An undated series carries no direction
+until its order is derived**: where a venue publishes a rate, or any
+series, as an undated array, sum the candidate recent window under each
+order, reconcile it against an independently observed total delta, and
+record the derivation beside the figure; a direction read from an assumed
+order is removed, not softened. Weekly downloads `[120, 110, 90, 70]` on a
+theme marketplace fall oldest-first and rise newest-first; a total up
+about 160 over two weeks fits 90 + 70, not 120 + 110. The **ratio**
+between the operator's own metric and the venue's is a defensible
+first-party pitch line where the raw count is not; the two can be nearly
+uncorrelated, so the goal metric alone cannot tell whether a placement is
+reachable. **Where the venue exposes the rank itself, pull the rank, not
+only the count that feeds it**: the count says whether the operator is
+growing, the rank whether it is keeping up, and they can move in opposite
+directions. Report both, never read one's movement as the other's, and
+re-pull any rank before a draft that quotes it is reused — someone else's
+growth falsifies a rank while the count still rises. **The rank is
+recorded every run and reported as the delta from the previous reading,
+never extrapolated** to a date or a threshold crossing: other entrants'
+growth sets it, so a local slope predicts nothing.
 
 ## Reference files — load on demand
 
@@ -529,25 +528,23 @@ is the signal the split needs fixing, and nothing else will record it.
   contamination rule, deduplication and URL normalisation, the portable
   CSV schema every source is reduced to.
 - `references/qualification-gates.md` — **load when running gate 1**, and
-  keep it open through gate 6: the route discovery step that opens gate 6,
-  the route-state checks and the deferral read, the reachability check and
-  the structural liveness check live there. Each gate in operational
-  detail with its evidence column and false positives, plus the
-  generalised catalogue of why handed-over rows have failed.
+  keep it open through gate 6: route discovery, route state and the
+  deferral read, reachability and structural liveness live there. Each
+  gate in operational detail with its evidence column and false
+  positives, plus the catalogue of why handed-over rows have failed.
 - `references/categorise-draft-deliver.md` — **load before categorising
-  (gate 6)**, and again at delivery and at feedback sync. Routing and
-  the dormant state, pitch angles, drafting templates and channel
-  limits, the structural, collection and directory-listing sub-steps,
-  the hand-off table and its every-row rules, the close-out, the
-  registry (three dated fields, coverage, current-state lines,
-  never-contact-twice) and the feedback-sync step.
+  (gate 6), again at delivery and at feedback sync, and before running
+  the owned-asset track.** Routing and the dormant state, pitch angles,
+  drafting templates and channel limits, the structural, collection and
+  listing sub-steps, the hand-off table and its every-row rules, the
+  close-out, the registry and the feedback-sync step.
 - `references/worked-example.md` — **load when onboarding a new operator,
   or when a row's verdict is disputed.** A 10-row pull walked through the
   gates to a 3-row hand-off with every evidence column filled.
 - `references/gates-rationale.md` — **load when a gate verdict or a
   pre-flight item is disputed, or when onboarding a new operator to the
-  gates.** The reasoning behind the gates, the category order and the
-  pre-flight placement. Rationale only; it adds no rule.
+  gates.** The reasoning behind the ranking, the gates, the category
+  order and the pre-flight placement. Rationale only; it adds no rule.
 
 ## Pre-flight checklist — run before every hand-off
 
@@ -656,10 +653,12 @@ are stable; new items are appended.
     — and no row says a target was contacted, approached or got no reply
     unless the `sent` field carries it? Unknown history is marked
     un-actionable with the question, not inferred.
-21. **Per-market hand-off: every page on a market's sheet is in that
-    market's own pull**, as the pool's exact string — no language edition
-    or path variant substituted, rows from another market's pool moved
-    there or dropped?
+21. **Sheets split per prompt market: every page on a market's sheet is
+    in that market's own pull**, as the pool's exact string — no language
+    edition or path variant substituted, rows from another market's pool
+    moved there or dropped? Where intake records a publisher-region
+    routing rule instead, every row names its pull(s) in its citation-data
+    cell and sits on the tab the rule names?
 22. **Delivered artefact read back**: column alignment per row (every row
     ends in the feedback column), the status and feedback instruction on
     the first sheet, and exactly the intended artefact at the shared
@@ -685,16 +684,17 @@ are stable; new items are appended.
     for the selection? Every directory, marketplace and index-present row
     carries its reachability cell, with a non-match routed as a
     description change for the operator and the binding lever named?
-26. **The venue's ranking metric reported beside the goal metric** —
-    where a target venue publishes the number it ranks on, it was pulled
-    this cycle for the operator and its nearest competitors there, rate
-    as well as total, the rank itself where the venue exposes one, no
-    rank reused from an earlier draft, any pitch line built on it the
-    operator's own first-party ratio — and, where a goal with a deadline
-    is recorded, the delivered outcome per placement computed and the
-    summary saying whether the channel can reach it? The operator's own
-    row matched on its recorded match key before any competitor was
-    reported, and the exit condition's three tests read?
+26. **The venue's ranking metric reported beside the goal metric** — where
+    a target venue publishes the number it ranks on, it was pulled this
+    cycle for the operator and its nearest competitors there, rate as well
+    as total (an undated series' order derived first), the rank itself
+    where the venue exposes one, no rank reused from an earlier draft, any
+    pitch line built on it the operator's own first-party ratio — and,
+    where a goal with a deadline is recorded, the delivered outcome per
+    placement computed and the summary saying whether the channel can
+    reach it? The operator's own row matched on its recorded match key
+    before any competitor was reported, the goal's deadline compared with
+    today, and the exit condition's three tests read?
 
 ## Feedback on this skill
 

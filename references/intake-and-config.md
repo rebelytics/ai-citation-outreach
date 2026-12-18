@@ -74,6 +74,13 @@ borrow.
   in" or equivalent section. This is the non-message disposal route for
   every gate-4 present finding, whatever the answers above, and it needs
   a location to write to.
+- Whether the operator runs an **asset of its own that lists, features or
+  monitors people** — a directory, an index, a dataset — and wants the
+  owned-asset track. Record the asset, what an entry holds (its data, its
+  history), the trigger for contact (an entry going live, a change to
+  it), the one offer confirmed per entry and the success measures fixed
+  before launch (`references/categorise-draft-deliver.md`, "Owned-asset
+  track"). Default off.
 
 ### 2. Markets and languages
 
@@ -186,6 +193,18 @@ list with its reason.
 - How many rows per hand-off the operator will act on. Cap the hand-off
   at that number; surplus survivors wait in the registry as "qualified,
   not yet handed over".
+- **The backlog threshold** — how many unsent rows may stand before a
+  cycle runs in maintenance shape (SKILL.md, Cadence). The default is the
+  row budget above. A higher value lets rows accumulate across cycles —
+  two a cycle up to six, say, then hold — and is a relaxation of the
+  gate: record it only as the operator's explicit decision, with their
+  wording and the date, never as a value the run chose. Where the
+  hand-off is split into tabs, ask whether the threshold reads per tab.
+- **How the hand-off is split**: one sheet, a sheet per prompt market, or
+  tabs routed by another rule (the region the publisher writes for, say).
+  Record the rule; pre-flight 21's pool-membership check binds sheets
+  split per prompt market, and a routing rule replaces it with the
+  citation-data cell naming each row's pull(s).
 - **What a row hands over: pitch angles or drafts.** The default is
   **pitch angles** — three to five hooks per row that the recipient
   writes from in their own voice. Finished drafts are opt-in, for an
@@ -331,6 +350,10 @@ pipeline:
     willing: <true | false>
     ceiling: <amount, currency and unit — per placement, per month or per year — or none>
   handoff_rows_max: <number the operator will act on>
+  backlog_gate: <unsent rows at which the cycle runs in maintenance shape; default = handoff_rows_max>
+                              # above handoff_rows_max = a relaxation: only on the operator's explicit decision, their wording and date in this comment
+  backlog_gate_scope: <handoff | per-tab>   # per-tab: each tab is counted against backlog_gate on its own, a tab at or above it gets no new rows, and the pull runs for the tabs below it; a key named backlog_gate_per_tab reads as backlog_gate with per-tab scope
+  handoff_split: <single | prompt-market | routing rule, e.g. publisher-region>   # prompt-market binds pre-flight 21's pool check; a routing rule puts each row's pull(s) in its citation-data cell
   examine_rows_max: <number of ranked candidates the gates are run on per cycle>
   registry_path: <file or sheet reference>
   handoff_path: <where each cycle's table goes>
@@ -339,9 +362,14 @@ pipeline:
   feedback_checkin: <date or rule for pulling the table back, where it is not a shared file>
   relationship_track: false   # true only where brand-present rows become thank-you outreach
   thank_yous_queued: false    # even with the track on: true only where the operator wants the pipeline to queue thank-yous rather than send them personally
-  goal:                       # optional; drives the reach dimension in the ranking rule
+  owned_asset_track:          # optional; off unless the operator runs a directory, index or dataset of people and asked for the track
+    asset: <the asset and where its entries live>
+    trigger: <what prompts the one contact, e.g. the entry going live>
+    offer: <the confirmed offer drawn from the entry's own data or history>
+    success_measures: [<fixed before launch — e.g. replies, corrections, links to the entry, sign-ups>]
+  goal:                       # optional; drives the reach dimension in the ranking rule and the goal-expiry check
     metric: <the number the operator is trying to move>
-    target: <value and deadline>
+    target: <value and deadline — every cycle compares the deadline with today>
     current_rate: <current run rate, recomputed at intake and at each cycle>
 
 offers:                       # only what the operator confirmed exists
@@ -357,7 +385,9 @@ The feedback-sync step (in `references/categorise-draft-deliver.md`)
 edits this file: it adds exclusions, narrows scope, corrects the
 competitor definition and records new brand aliases. Every edit carries a
 one-line reason and the cycle it came from, so a later reader can tell a
-deliberate exclusion from an accident. Edits only tighten. If an operator
+deliberate exclusion from an accident. Edits only tighten; the one
+exception is a `backlog_gate` above the row budget, written only on the
+operator's explicit decision. If an operator
 asks for a gate to be skipped, decline in the run summary and explain
 which failure class the gate prevents; the recorded failures in
 `references/qualification-gates.md` are the argument.

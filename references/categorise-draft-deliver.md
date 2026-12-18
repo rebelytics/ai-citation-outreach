@@ -4,14 +4,14 @@
 delivery (step 7), and at the start of the next cycle for the feedback
 sync (step 8). Part of the `ai-citation-outreach` skill (CC BY 4.0 — Eoghan Henn and contributors).
 
-Load triggers: categorising survivors at gate 6; the collection questions for a redistributable artefact; drafting pitch angles or drafts; delivery (step 7); the feedback sync at the start of the next cycle (step 8)
+Load triggers: categorising survivors at gate 6; the collection questions for a redistributable artefact; drafting pitch angles or drafts; delivery (step 7); the feedback sync at the start of the next cycle (step 8); running the owned-asset track
 
 Contents: routing rules (the five categories, in order) and the dormant
 state · instruments per category · contact route verification · pitch
 angles · drafting rules, draft length per channel, and templates · the
 structural instrument and the contribution document · collections, the
 four questions and the re-scope outcome · directory-listing
-submissions and the rendered preview · the hand-off table,
+submissions and the rendered preview · the owned-asset track · the hand-off table,
 prose-versus-evidence, carry-forward from what was delivered, per-market
 pool membership, the close-out, and the rules that apply to every row ·
 the registry with its three dated fields, its coverage, current-state lines and never-contact-twice ·
@@ -488,6 +488,54 @@ directory-listing row is handed over or submitted:
 
 ---
 
+## Owned-asset track — the operator's own asset as the reason to contact
+
+**The input is the operator's asset, not citation data.** Where the
+operator lists, features or monitors people or organisations in an asset
+of its own — a directory, an index, a dataset — and opted in at intake,
+the track's rows are the entries whose subjects the operator wants a
+relationship with. Intake records the asset, the trigger, the offer and
+the success measures (`references/intake-and-config.md`); without that
+record the track does not run. Gates 1–6 do not apply, since the target
+is the entry's subject rather than a page an editor owns.
+
+**An asset creates a reason to talk to someone; it never starts the
+conversation.** An asset whose only contact route is people finding their
+own entry has no activation step, so the track supplies one: one message
+per listed person or organisation, sent when the recorded trigger fires
+(usually the entry going live), never a sequence.
+
+**The entry is the opener, and its own data or history is the offer.**
+The message names the entry and links to it, fetched live on the send
+day, and offers the one thing the entry carries: its data, a route to
+correct it, the history the operator recorded for it. Where that history
+comes from the operator's own product, the message says so; the offer is
+then a demonstration too, and does not pretend otherwise.
+
+The gates that carry over unchanged:
+
+- **One contact per person** — the registry's contact log holds every
+  person and organisation the track reached, with entry, date and reply,
+  and is checked before each send (never-contact-twice).
+- **A concrete, confirmed offer** — only what intake recorded as existing.
+- **No invented reach figures** — no audience, traffic or subscriber
+  number for the asset that the operator has not supplied and verified,
+  and every live figure with its as-of (SKILL.md, honesty rules).
+
+**Success measures are fixed before launch** — replies, corrections to
+entries, links to the entries, sign-ups, whichever intake named — and
+each cycle's summary reports against those and no others; a measure
+picked after the results arrive measures whatever happened to move.
+Track rows go on a sheet of their own with the status and feedback
+columns of the targets table, never mixed into it.
+
+For example (invented): a public index of municipal swimming pools that
+records each pool's published timetable messages each pool manager once,
+when the pool's entry goes live, offering the log of timetable changes
+the index has recorded for that pool and a link to correct the entry.
+
+---
+
 ## The hand-off table
 
 **The first hand-off is an interview.** Expect it to come back marked up,
@@ -598,9 +646,9 @@ from the **sent** field, and on a client engagement that field can only
 be filled by the client. Where it is empty the row says so and asks
 ("check what came of the <date> round first"); it does not infer.
 
-**When the hand-off is split per market, membership in the market's pool
-is a gate of its own.** A pull made per market and a sheet made per
-market must agree: every page on a market's sheet appears in that
+**When the hand-off is split per prompt market, membership in the
+market's pool is a gate of its own.** A pull made per market and a sheet
+made per market must agree: every page on a market's sheet appears in that
 market's own pull, asserted mechanically before the build, and the build
 fails on any row that does not. None of gates 1–7 tests this — they are
 all statements about the page, and a page that resolves, names
@@ -613,7 +661,11 @@ cite cannot move the number their work is measured on even if the
 placement succeeds. A row whose page belongs to another market's pool
 moves to that market's sheet or is dropped; the URL written into the row
 is the pool's own string for that market (`references/data-sources.md`,
-deduplication).
+deduplication). The check binds only that split. Where intake records a
+routing rule on another axis — tabs by the region the publisher writes
+for — a row's tab follows the rule, its citation-data cell names the
+pull or pulls it came from, and a page cited only in another market's
+pull stays on the tab the rule gives it.
 
 **Read status from the feedback column too.** Operators record what they
 did in the free-text column and leave the status untouched ("sent this

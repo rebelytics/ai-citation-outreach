@@ -26,7 +26,7 @@ Per citation event, or per aggregated (URL, prompt) pair:
 | Prompt text (and id where available) | Evidence column; scope check; branded-prompt exclusion |
 | Topic / tag | Filtering to the discovery set agreed at intake |
 | Engine / model | Engine spread is a ranking tie-breaker and hand-off evidence |
-| Citation count over the window | The ranking metric — verify the platform actually windows it (see the pointers below); a lookback parameter can scope the rows without scoping the counts on them |
+| Citation count over the window | The ranking metric — confirm the platform actually windows it before ranking on it (see the pointers below): a lookback parameter can scope the rows, by the date each was last seen, without scoping the counts on them. Hold one URL fixed and vary the window; if its count does not move, the counts are lifetime totals, recency comes from the last-seen date, and the hand-off says the column is lifetime volume (sort note under the CSV schema) |
 | Whether the brand was mentioned in the same answer | A *hint* for gate 4 only — see the flag rule below |
 | First and last seen | Recency; a source cited only at the start of the window is fading |
 
@@ -279,10 +279,12 @@ engines, and they look interchangeable to whoever is typing a row. Where
 the pull is per market, keep one pool per market and write the **pool's
 own exact string** for that market into the hand-off row — never a
 tidied version, never the sibling that "looks right", never the edition
-that happened to resolve when the market's own edition did not. A row
-whose URL is not in its market's pool belongs on another market's sheet
-or nowhere (`references/categorise-draft-deliver.md`, the per-market
-assertion under the hand-off table).
+that happened to resolve when the market's own edition did not. Where the
+sheets are split per prompt market too, a row whose URL is not in its
+market's pool belongs on another market's sheet or nowhere
+(`references/categorise-draft-deliver.md`, the per-market assertion under
+the hand-off table, which also says how a routing rule on another axis
+reads).
 
 Rank at the URL level. Aggregate to domain level for three things: the
 sanity check ("does this domain look like a publisher or a vendor?"), the
