@@ -4,14 +4,14 @@
 delivery (step 7), and at the start of the next cycle for the feedback
 sync (step 8). Part of the `ai-citation-outreach` skill (CC BY 4.0 — Eoghan Henn and contributors).
 
-Load triggers: categorising survivors at gate 6; the collection questions for a redistributable artefact; drafting pitch angles or drafts; delivery (step 7); the feedback sync at the start of the next cycle (step 8); running the owned-asset track
+Load triggers: categorising survivors at gate 6; the collection questions for a redistributable artefact; drafting pitch angles or drafts; delivery (step 7); the feedback sync at the start of the next cycle (step 8); building the owned-surface action list; running the owned-asset track
 
 Contents: routing rules (the five categories, in order) and the dormant
 state · instruments per category · contact route verification · pitch
 angles · drafting rules, draft length per channel, and templates · the
 structural instrument and the contribution document · collections, the
 four questions and the re-scope outcome · directory-listing
-submissions and the rendered preview · the owned-asset track · the hand-off table,
+submissions and the rendered preview · the owned-surface action list · the owned-asset track · the hand-off table,
 prose-versus-evidence, carry-forward from what was delivered, per-market
 pool membership, the close-out, and the rules that apply to every row ·
 the registry with its three dated fields, its coverage, current-state lines and never-contact-twice ·
@@ -488,6 +488,23 @@ directory-listing row is handed over or submitted:
 
 ---
 
+## Owned-surface action list — cited domains the operator publishes on
+
+**Built in the host-class pre-pass, from the group roster's
+`publishing_control` domains** (`references/intake-and-config.md`). For
+each cited URL on such a domain: its citation count, and whether what the
+operator wants surfaced is on the page, by a literal match over the raw
+bytes (an absence names the instrument, as every absence does). No gates
+— there is nobody to qualify — and ordered by citations like any other
+candidate. It ships beside the targets and the source landscape table,
+and the run summary names its top entry.
+
+An exclusion written to stop the operator pitching itself also stops it
+publishing, because both start from "this domain is ours". Classify by
+what can be done with a domain, not by who owns it: a page the operator
+controls that the engines already cite is usually the cheapest action in
+the whole pull — no pitch, no queue, no reply to wait for.
+
 ## Owned-asset track — the operator's own asset as the reason to contact
 
 **The input is the operator's asset, not citation data.** Where the
@@ -716,7 +733,8 @@ the run's own chore to the operator.
   URLs. Pitching an "addition to the French edition" of an article that
   is a translation of the German original tells the editor you did not
   read either.
-- **Group-owned domains are never targets.** Check every candidate
+- **Group-owned domains are never targets.** Those the operator can
+  publish on go to the owned-surface action list instead (below). Check every candidate
   against the group roster in config before it reaches the sheet, and
   re-check any database or reference domain that reads as suspiciously
   independent — the roster is routinely incomplete in exactly that

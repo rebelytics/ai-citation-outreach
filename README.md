@@ -11,12 +11,12 @@ Whenever the user mentions AI citation outreach, citation gap outreach, "which s
 ## What this repo contains
 
 - `SKILL.md` — the mental model (ranking is not qualifying), the pipeline overview, the seven gates, absence claims, the five categories and their instruments, the two opt-in tracks, the honesty rules for drafts, the operator-shape switch (shop, open-source project, client engagement), the cadence and feedback loop, the pre-flight checklist, and the pointer list for the reference files.
-- `references/intake-and-config.md` — the intake interview, the first-run registry seeding and the config template the run reads, including the backlog-gate threshold, the hand-off split and the owned-asset track keys.
+- `references/intake-and-config.md` — the intake interview, the first-run registry seeding and the config template the run reads, including the row budget set from the sender's throughput, the backlog-gate threshold, the hand-off split, the group roster's publishing-control flag and the owned-asset track keys.
 - `references/data-sources.md` — what to pull from each platform, the branded-prompt contamination rule, deduplication and URL normalisation, the portable CSV schema every source is reduced to.
 - `references/qualification-gates.md` — each gate in operational detail with its evidence column and false positives, the route discovery step, the reachability and structural liveness checks, and the catalogue of why handed-over rows have failed.
-- `references/categorise-draft-deliver.md` — routing and the dormant state, pitch angles, drafting templates and channel limits, the hand-off table and its every-row rules, the owned-asset track (an entry in your own directory or index as the reason to contact), the close-out, the registry and the feedback-sync step.
+- `references/categorise-draft-deliver.md` — routing and the dormant state, pitch angles, drafting templates and channel limits, the hand-off table and its every-row rules, the owned-surface action list (cited pages on domains you can publish on), the owned-asset track (an entry in your own directory or index as the reason to contact), the close-out, the registry and the feedback-sync step.
 - `references/worked-example.md` — a 10-row pull walked through the gates to a 3-row hand-off with every evidence column filled.
-- `references/gates-rationale.md` — the reasoning behind the gates (ranking is not qualifying), the category order and the pre-flight placement.
+- `references/gates-rationale.md` — the reasoning behind the gates (ranking is not qualifying), the source landscape table, the backlog gate, the category order and the pre-flight placement.
 - `LICENSE` — CC BY 4.0.
 
 ## Install

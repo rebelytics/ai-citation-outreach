@@ -127,6 +127,23 @@ stale.
 **Why content items run before the build.** A checklist placed after the expensive step gets run after it, and
 every catch then costs a rebuild.
 
+## The source landscape table — why it ships
+
+A recipient learns as much from where citations cannot be earned as from
+where they can: "a fifth of what the engines cite for your buying
+questions is public bodies and scientific publishing, and no outreach will
+ever move it" reframes the whole programme, and it is the part of the
+hand-off non-specialists engage with first.
+
+## The backlog gate — why it throttles rather than reports
+
+A backlog that is only reported grows every cycle while each run
+correctly says so, until the sender imposes the throttle the method
+should have carried. And the row budget the gate reads is set from the
+sender's throughput because, in one-person outreach, the sending is the
+narrowest stage: sizing the research stage to its own capacity fills the
+queue in front of the sender and stops the line.
+
 ## Absence claims — why the instrument decides
 
 The failure shape: a fetch tool asked about a page answers that the

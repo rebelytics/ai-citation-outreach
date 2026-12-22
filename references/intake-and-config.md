@@ -44,7 +44,10 @@ borrow.
 - The **group roster**: every sibling brand under the same ownership and
   every domain the group owns — shops, but also databases, reference
   sites, community properties and editorial titles the group runs at
-  arm's length. Without it a group-owned domain is ranked, gated and
+  arm's length — each domain flagged for whether the operator can place
+  content on it (`publishing_control`), since a cited domain the operator
+  publishes on is an action list, not an exclusion (SKILL.md, host-class
+  pre-pass). Without it a group-owned domain is ranked, gated and
   handed over as an independent target, and the recipient discovers at
   review that the pipeline pitched their own colleagues. **Re-ask
   whenever a database, reference or community domain in the pull looks
@@ -190,9 +193,16 @@ list with its reason.
   deadline and the current run rate. The ranking rule in SKILL.md uses
   the gap between current and required rate to decide whether reach has
   to enter the sort.
-- How many rows per hand-off the operator will act on. Cap the hand-off
-  at that number; surplus survivors wait in the registry as "qualified,
-  not yet handed over".
+- How many rows per hand-off the operator will act on — **set from the
+  sender's throughput, not the research capacity.** Record who sends (the
+  operator, a client contact, a team) and how many messages that person
+  actually sent per cycle over the last few cycles; the row budget
+  defaults to that observed number, and where it is unknown, to 1, raised
+  only when the sheet shows rows closing. A budget sized to what the
+  research can produce fills the queue in front of the sender and, through
+  the backlog gate, stops the programme. Cap the hand-off at that number;
+  surplus survivors wait in the registry as "qualified, not yet handed
+  over".
 - **The backlog threshold** — how many unsent rows may stand before a
   cycle runs in maintenance shape (SKILL.md, Cadence). The default is the
   row budget above. A higher value lets rows accumulate across cycles —
@@ -292,6 +302,7 @@ operator:
   group_roster:               # sibling brands and group-owned domains — never targets
     brands: [<sibling brand names>]
     domains: [<group-owned domains, including databases and reference sites>]
+    publishing_control: [<the roster domains the operator can place content on>]
   signer: <name and role of the person outreach is sent as>
   approver: <who reviews the hand-off before anything is sent>
   consultant_sends: false     # always false for client-engagement
@@ -349,7 +360,7 @@ pipeline:
   paid_placement:             # asked at intake — without it every priced route ends in "ask for the rate card"
     willing: <true | false>
     ceiling: <amount, currency and unit — per placement, per month or per year — or none>
-  handoff_rows_max: <number the operator will act on>
+  handoff_rows_max: <messages the sender actually sends per cycle, observed; 1 where unknown>
   backlog_gate: <unsent rows at which the cycle runs in maintenance shape; default = handoff_rows_max>
                               # above handoff_rows_max = a relaxation: only on the operator's explicit decision, their wording and date in this comment
   backlog_gate_scope: <handoff | per-tab>   # per-tab: each tab is counted against backlog_gate on its own, a tab at or above it gets no new rows, and the pull runs for the tabs below it; a key named backlog_gate_per_tab reads as backlog_gate with per-tab scope

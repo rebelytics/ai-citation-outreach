@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-citation-outreach
-  version: "1.3.0"
+  version: "1.4.0"
   core_max_lines: "708"
 ---
 
@@ -71,18 +71,18 @@ config), roster competitors, brands the operator stocks or resells,
 government/legal/health/science, UGC and social, encyclopaedias, review
 platforms, marketplaces, other.
 
-Two things come out of it.
+Three things come out of it.
 
 1. **A "source landscape" table** — share of citations per class — that
    **ships with the deliverable in its own right**, not as working
-   material. A recipient learns as much from where citations cannot be
-   earned as from where they can: "a fifth of what the engines cite for
-   your buying questions is public bodies and scientific publishing, and
-   no outreach will ever move it" reframes the whole programme, and it is
-   the part of the hand-off non-specialists engage with first.
+   material (why: `references/gates-rationale.md`).
 2. **A reduced examine set.** Remove the unpitchable classes before
-   spending the examine budget on them. Own/group and competitor rows are
-   recorded as findings, never as targets.
+   spending the examine budget on them. Competitor rows, and own/group
+   rows the operator cannot publish on, are recorded as findings, never
+   as targets.
+3. **An owned-surface action list** from the own/group rows the operator
+   can publish on, shipped beside the targets
+   (`references/categorise-draft-deliver.md`, "Owned-surface action list").
 
 **Then the domain-level shop/non-shop pass.** Where the pull is
 vendor-heavy — the URL-level top of the list almost entirely shops — the
@@ -429,7 +429,8 @@ prevented. After the feedback sync and before pulling, count the delivered
 rows still unsent, read from the delivered artefact's own status column as
 the sync left it (`NEW` in the default hand-off table), never from the
 run's memory of what it produced. At or above the backlog threshold
-(`pipeline.backlog_gate`, default `pipeline.handoff_rows_max`), the cycle
+(`pipeline.backlog_gate`, default `pipeline.handoff_rows_max`: the
+sender's observed throughput, `references/intake-and-config.md`), the cycle
 runs in **maintenance shape**: feedback sync, metrics, gate 7 and figure
 re-derivation on the prepared rows, the send block where the instance runs
 one, the prompt-set or config loop — and no pull, no gating of new
@@ -438,9 +439,7 @@ summary records the count and the shape either way. An instance names its
 own unsent status value, row budget and threshold; a threshold above the
 row budget is the one relaxation config may carry, set only on the
 operator's explicit decision and recorded as theirs
-(`references/intake-and-config.md`). The failure shape: a backlog that is
-only reported grows every cycle while each run correctly says so, until
-the sender imposes the throttle the method should have carried.
+(`references/intake-and-config.md`; why: `references/gates-rationale.md`).
 
 **The cadence carries an exit as well as a throttle — two preconditions
 on the summary.** **Goal expiry** needs only a calendar: where intake
@@ -594,7 +593,8 @@ are stable; new items are appended.
 10. Branded prompts were excluded before ranking, the own-domain and
     group-roster rows were dropped from the ranking, and the host-class
     pre-pass ran before the examine budget was spent — with the source
-    landscape table shipping alongside the targets?
+    landscape table and the owned-surface action list shipping beside
+    the targets?
 11. Previous cycle's status and feedback columns read and applied before
     this pull, with each rejection mapped to a gate or a config value —
     and where nothing came back, "no feedback received" recorded as a
